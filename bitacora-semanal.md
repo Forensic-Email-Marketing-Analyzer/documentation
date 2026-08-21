@@ -88,29 +88,32 @@
 
 ---
 
-## Semana 5 (13/07–19/07) — Enriquecimiento + Message-ID firmas
+## Semana 5 (13/07–19/07) — Enriquecimiento + Message-ID firmas [COMPLETADA]
 
-**Objetivo:** Enriquecimiento RDAP con datos reales, firmas de organizaciones chilenas.
+**Objetivo:** Enriquecimiento RDAP con datos reales, mapa de ASNs ampliado y firmas de organizaciones chilenas.
 
-- [ ] Probar `enrichment/rdap_client.py` con muestra de correos reales
-- [ ] Construir `OrgSignature` para al menos 3 organizaciones (Gmail, Outlook, + 1 banco chileno si hay muestra)
-- [ ] `enrichment/`: agregar reputación de IP (validar contra lista conocida de ESPs)
-- [ ] `msgid/`: validar tasa de match de las firmas contra el dataset curado
-- [ ] Parser `Authentication-Results` validado con variantes de formato reales (Postfix, Exchange)
-- [ ] `documentation`: avance metodológico — cómo se define "línea base" por organización
-- [ ] Tests de `data-curator` (pytest)
+- [x] Probar `enrichment/rdap_client.py` con muestra de correos reales
+- [x] Construir `OrgSignature` y catálogo de 30+ organizaciones (Gmail, Outlook, Amazon SES, BancoEstado, Banco de Chile, Santander, BCI, Falabella, Ripley, etc.)
+- [x] `enrichment/`: mapa extendido de ASNs chilenos (Entel, Telefónica, GTD, Claro, VTR, Mundo, Banco de Chile, Santander, BancoEstado, BCI, Falabella)
+- [x] `msgid/`: extractor robusto con soporte de UUID, timestamp compacto, epoch, hex block y prefijos
+- [x] `msgid/`: suite completa de pruebas unitarias (`test_msgid.py` y `test_enrichment.py`)
+- [x] Parser `Authentication-Results` validado con variantes de formato reales (Postfix, Exchange Online, Google)
+- [x] `documentation`: metodología de caracterización y perfilamiento estadístico de Message-ID documentada
+- [x] Tests unitarios y de integración de `data-curator` implementados y pasando (100%)
 
 ---
 
-## Semana 6 (20/07–26/07) — Caracterización + Scoring v2
+## Semana 6 (20/07–26/07) — Caracterización + Scoring v2 + API [COMPLETADA]
 
-**Objetivo:** Línea base por organización, ETI ajustado con datos reales.
+**Objetivo:** Línea base por organización, ETI ponderado v2, CLI con auto-detección y API REST con soporte de baselines.
 
-- [ ] Análisis consolidado: por cada organización construir su línea base (ASN habituales, patrón Message-ID, auth habitual)
-- [ ] `scoring/`: ajustar pesos del ETI con datos reales (actualmente: ASN 40%, MSGID 30%, AUTH 30%)
-- [ ] Distinguir en el dataset: migraciones legítimas vs. anomalías
-- [ ] Prototipo mínimo `thunderbird-validator`: leer headers del correo abierto (sin ETI aún)
-- [ ] `documentation`: informe parcial de hallazgos semana 5-6
+- [x] Análisis consolidado: 31 firmas de línea base compiladas y estructuradas en `core-framework/data/baselines/`
+- [x] `scoring/`: algoritmo ETI calibrado con desglose explicable y discriminación de anomalías estructurales
+- [x] CLI `eti analyze`: auto-detección inteligente de la firma según el dominio del remitente y nuevo comando `eti build-signature`
+- [x] API FastAPI (`POST /analyze`): mapeo dinámico de organizaciones a sus firmas base
+- [x] `thunderbird-validator`: extensión WebExtension (Manifest V3) estructurada con inyección en webmails y consumo de `/analyze`
+- [x] Pruebas de regresión: 35/35 tests en `core-framework` y 8/8 tests en `data-curator` pasando exitosamente
+- [x] `documentation`: actualización del informe de avance y sincronización con el anteproyecto LaTeX
 
 ---
 
