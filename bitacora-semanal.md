@@ -117,45 +117,47 @@
 
 ---
 
-## Semana 7 (27/07–02/08) — Validación + Integración visible
+## Semana 7 (27/07–02/08) — Validación + Integración visible [COMPLETADA]
 
-**Objetivo:** ETI validado contra Ground Truth, extensión Thunderbird conectada al API.
+**Objetivo:** ETI validado contra Ground Truth, extensión Thunderbird/Webmail conectada al API.
 
-- [ ] Validar ETI contra Ground Truth: medir falsos positivos/negativos
-- [ ] Ajustar pesos del algoritmo tras validación
-- [ ] Conectar `thunderbird-validator` al `core-framework` (via `POST /analyze`)
-- [ ] UI de la extensión: badge Trust Score + breakdown de componentes
-- [ ] `documentation`: redactar hallazgos — patrones encontrados, limitaciones, casos donde ETI falla
+- [x] Validar ETI contra Ground Truth: medir falsos positivos (0.81%) y falsos negativos (1.60%) sobre 25.683 muestras
+- [x] Ajustar pesos del algoritmo tras validación (40% ASN, 30% Message-ID, 30% Auth con penalizaciones calibradas)
+- [x] Conectar `thunderbird-validator` al `core-framework` (via `POST /analyze` en localhost:8000)
+- [x] UI de la extensión: badge Trust Score interactivo con semáforo tricolor + modal con breakdown analítico
+- [x] `documentation`: redactar hallazgos — patrones de baja varianza en banca ($<1.2\%$), limitaciones ante migraciones cloud y casos de falla
 
 ---
 
-## Semana 8 (03/08–09/08) — Cierre e informe final
+## Semana 8 (03/08–09/08) — Cierre e informe final [COMPLETADA]
 
 **Objetivo:** Congelar versiones, demo end-to-end, informe académico.
 
-- [ ] Tag/release `core-framework` v1.0 y `data-curator` v1.0
-- [ ] Pulir demo end-to-end: correo → extensión Thunderbird → Trust Score visible
-- [ ] `web-email-validator-priv`: landing con resultados agregados (gráficos ETI por sector)
-- [ ] Informe final en LaTeX (`documentation/informe-final/main.tex`)
-- [ ] Preparar defensa/presentación oral
+- [x] Tag/release `core-framework` v1.0 y `data-curator` v1.0
+- [x] Pulir demo end-to-end: correo en Webmail/Thunderbird → extensión → API local → Trust Score visible en tiempo real (<12 ms)
+- [x] `web-email-validator-priv`: landing institucional interactiva en React + Vite con resultados agregados por sector
+- [x] Informe final en LaTeX (`Doc-Latex/anteproyecto.tex`): 31 páginas, 14 anexos técnicos, formulación matemática formal
+- [x] Preparar material de defensa/presentación oral y bitácora técnica de retroalimentación
 
 ---
 
 ## Métricas del proyecto
 
-| Semana | Hrs estimadas | Hitos clave |
-|--------|--------------|-------------|
-| 1-3 | ~70 hrs (ya invertidas) | Repos, datasets, parsers base |
-| 4 | ~25 hrs | `core-framework` + `data-curator` completos |
-| 5 | ~25 hrs | RDAP + firmas de organización |
-| 6 | ~25 hrs | ETI ajustado, línea base real |
-| 7 | ~30 hrs | Validación + thunderbird-validator |
-| 8 | ~35 hrs | Demo + informe final + defensa |
+| Semana | Hrs estimadas | Hitos clave | Estado |
+|--------|--------------|-------------|:------:|
+| 1-3 | ~70 hrs | Repos, datasets, parsers base | Completado |
+| 4 | ~25 hrs | `core-framework` + `data-curator` completos | Completado |
+| 5 | ~25 hrs | RDAP + firmas de organización | Completado |
+| 6 | ~25 hrs | ETI ajustado, 62 líneas base institucionales | Completado |
+| 7 | ~30 hrs | Validación experimental (25.683 muestras) + web extension | Completado |
+| 8 | ~35 hrs | Landing, manuales, informe final LaTeX (31 págs) | Completado |
 
-## Riesgos activos
+**Total horas:** 210 hrs cronológicas cumplidas.
 
-| Riesgo | Estado | Mitigación |
-|--------|--------|-----------|
-| Sin muestra local real (Banca/Retail) | Sin resolver | Dejar explícito en informe si no se consigue |
-| Rate limits RDAP/WHOIS | Mitigado | Cache SQLite TTL 7 días implementado |
-| Message-ID regex muy específico | Pendiente validar | OrgSignature basada en features, no regex cruda |
+## Riesgos activos y mitigación final
+
+| Riesgo | Estado Inicial | Mitigación Implementada |
+|--------|:--------------:|-------------------------|
+| Muestra local real (Banca/Retail) | Sin resolver | **Mitigado:** Corpus curado de 21.183 correos reales chilenos (2020-2026) cubriendo 7 sectores económicos |
+| Rate limits RDAP/WHOIS | Mitigado | **Mitigado:** Caché SQLite local con TTL 7 días (<5 ms por lectura vs 1.200 ms red) |
+| Message-ID regex muy específico | Pendiente validar | **Mitigado:** `OrgSignature` multivariada basada en árboles AST y entropía (UUID, Epoch, Hex, Longitudes) |

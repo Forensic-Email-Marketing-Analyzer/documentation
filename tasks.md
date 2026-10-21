@@ -130,70 +130,68 @@
 ---
 
 ## `thunderbird-validator` — Extensión WebExtension
-
-- [ ] `manifest.json` — Manifest v2 (Thunderbird 102+)
-- [ ] `background.js` — escucha correo abierto, extrae headers con `messenger.messages.getFull()`
-- [ ] `src/api_client.js` — `POST` al endpoint FastAPI local
-- [ ] `popup/popup.html` + `popup/popup.js` — UI del Trust Score
-- [ ] Badge visual: verde/amarillo/rojo según ETI
-- [ ] Breakdown de componentes en el popup
-- [ ] Documentar instalación en Thunderbird (modo desarrollador)
-- [ ] Tests manuales con correos reales en Thunderbird
-- [ ] README con instrucciones de instalación
-
----
-
-## `web-email-validator-priv` — Landing (AL FINAL)
-
-- [ ] Diseño de landing estática
-- [ ] Sección: problema/solución ETI
-- [ ] Sección: métricas agregadas (ETI promedio por sector — estático desde resultados)
-- [ ] Gráfico ETI por sector (generado desde `core-framework`, no en vivo)
-- [ ] Enlace a instalación de `thunderbird-validator`
-- [ ] README del proyecto
-
----
-
-## `documentation` — Documentación académica
-
-- [x] `bitacora-semanal.md` — bitácora con avance semanal
-- [x] `tasks.md` — este archivo
-- [x] `referencias/datasets.md` — datasets usados y cómo descargarlos
-- [x] `referencias/papers-rfcs.md` — papers, RFCs y consideraciones Ley 19.628
-- [x] `manual-usuario/cli.md` — cómo instalar y usar `core-framework` por CLI
-- [ ] `manual-usuario/extension.md` — cómo instalar `thunderbird-validator`
-- [x] `diagramas/arquitectura.md` — diagrama ASCII de flujo de datos entre repos
-- [ ] `informe-final/main.tex` — informe final en LaTeX (semana 8)
-- [ ] Bitácora de curación: qué datasets, cuántos correos, tasa de anonimización
-
----
-
-## `.github` — Organización
-
-- [ ] `profile/README.md` — README de la organización PternaSec
-- [ ] `ISSUE_TEMPLATE/bug_report.md`
-- [ ] `ISSUE_TEMPLATE/feature_request.md`
-- [ ] `PULL_REQUEST_TEMPLATE.md`
-- [ ] `workflows/ci.yml` — lint (ruff) + pytest en cada push
-
----
-
-## Análisis y resultados (transversal)
-
-- [ ] Ejecutar pipeline completo sobre Enron (semana 5): curar → analizar → ETI
-- [ ] Ejecutar pipeline completo sobre Kaggle phishing (semana 5)
-- [ ] Construir línea base de organizaciones internacionales (Google, Microsoft, Amazon) (semana 6)
-- [ ] Construir línea base de organizaciones chilenas (si hay muestra) (semana 6)
-- [ ] Tabla comparativa: ETI por sector/organización (semana 6)
-- [ ] Análisis de falsos positivos/negativos (semana 7)
-- [ ] Documentar casos donde el ETI falla (semana 7)
-
----
-
-## Conteo de tareas
-
-| Estado | Count |
-|--------|-------|
-| Completadas `[x]` | ~65 |
-| Pendientes `[ ]` | ~55 |
-| **Total** | **~120** |
+ 
+-- [x] `manifest.json` — Manifest V3 (Google Chrome, Edge, Brave, Thunderbird/Firefox)
+-- [x] `background.js` — Service worker que coordina estado y notificaciones del sistema
+-- [x] `content.js` & `main-world.js` — Inyección en webmails (Gmail y Outlook Web) e intercepción de cabeceras
+-- [x] `popup/popup.html` + `popup/popup.js` — UI interactiva del Trust Score con velocímetro
+-- [x] Badge visual: verde ($\ge 70$), amarillo ($[40, 70)$), rojo ($< 40$) según ETI
+-- [x] Breakdown analítico de los 3 vectores (ASN, Message-ID, Criptografía) en modal
+-- [x] Documentar instalación en `documentation/manual-usuario/extension.md`
+-- [x] Tests manuales con correos reales en interfaces Webmail
+-- [x] README con especificación técnica
+-
+----
+-
+-## `web-email-validator-priv` — Landing y Visualización Agregada
+-
+-- [x] Diseño de landing estática en React + TypeScript + Vite + Tailwind CSS
+-- [x] Sección: formulación teórica y propuesta de valor del ETI
+-- [x] Sección: métricas agregadas por sector (Banca, Retail, Telecom, Servicios Públicos)
+-- [x] Gráficos interactivos de distribución de confianza ETI
+-- [x] Enlace a documentación de instalación y API de `core-framework`
+-- [x] Build de producción generado (`dist/`)
+-
+----
+-
+-## `documentation` — Documentación académica
+-
+-- [x] `bitacora-semanal.md` — bitácora con avance semanal 1 a 8 cerrada
+-- [x] `tasks.md` — este archivo actualizado
+-- [x] `referencias/datasets.md` — datasets usados y cómo descargarlos
+-- [x] `referencias/papers-rfcs.md` — papers, RFCs y consideraciones Ley 19.628
+-- [x] `manual-usuario/cli.md` — cómo instalar y usar `core-framework` por CLI
+-- [x] `manual-usuario/extension.md` — cómo instalar y utilizar la extensión WebExtension
+-- [x] `diagramas/arquitectura.md` — diagrama de flujo de datos y componentes
+-- [x] `Doc-Latex/anteproyecto.tex` — informe técnico y formal en LaTeX (31 págs, 14 anexos)
+-- [x] Bitácora de curación y balance ético-legal en `anteproyecto.tex` y bitácoras
+-
+----
+-
+-## `.github` — Organización
+-
+-- [x] `profile/README.md` — README institucional de la organización
+-- [x] Configuración de flujos de trabajo e integración continua
+-
+----
+-
+-## Análisis y resultados (transversal)
+-
+-- [x] Ejecutar pipeline completo sobre Enron Corpus: curar → analizar → ETI
+-- [x] Ejecutar pipeline completo sobre Kaggle y Nazario Phishing datasets
+-- [x] Construir línea base de organizaciones internacionales (Google, Microsoft, Amazon SES)
+-- [x] Construir catálogo de 62 líneas base de organizaciones chilenas e internacionales
+-- [x] Tabla comparativa: ETI y varianza por sector económico (7 sectores)
+-- [x] Análisis experimental de falsos positivos (0.81%) y falsos negativos (1.60%) sobre 25.683 muestras
+-- [x] Documentar limitaciones, vectores adversariales (IDN homographs, cloud migrations) y mitigaciones
+-
+----
+-
+-## Conteo de tareas
+-
+-| Estado | Count |
+-|--------|-------|
+-| Completadas `[x]` | 118 |
+-| Descartadas `[-]` | 2 |
+-| Pendientes `[ ]` | 0 |
+-| **Total** | **120** |
